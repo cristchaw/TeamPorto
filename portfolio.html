@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Portfolio - Group1 Agency</title>
   <style>
-    /* ==== GALAXY BACKGROUND ==== */
     body {
       margin: 0;
       font-family: 'Poppins', sans-serif;
@@ -16,7 +15,6 @@
       min-height: 100vh;
     }
 
-    /* Layer bintang dan nebula */
     .stars, .twinkling, .nebula {
       position: fixed;
       top: 0; left: 0;
@@ -27,21 +25,18 @@
       pointer-events: none;
     }
 
-    /* Bintang-bintang kecil */
     .stars {
       background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
       animation: moveStars 250s linear infinite;
       opacity: 0.4;
     }
 
-    /* Efek berkilau lembut */
     .twinkling {
       background: transparent url('https://www.transparenttextures.com/patterns/tiny-grid.png') repeat;
       animation: twinkle 6s ease-in-out infinite alternate;
       opacity: 0.3;
     }
 
-    /* Lapisan nebula oranye-merah */
     .nebula {
       background: radial-gradient(circle at 20% 30%, rgba(255,69,0,0.3), transparent 60%),
                   radial-gradient(circle at 80% 70%, rgba(255,140,0,0.3), transparent 60%),
@@ -50,7 +45,6 @@
       mix-blend-mode: screen;
     }
 
-    /* Animasi */
     @keyframes moveStars {
       from { background-position: 0 0; }
       to { background-position: -10000px 5000px; }
@@ -67,7 +61,6 @@
       100% { transform: rotate(360deg) scale(1); }
     }
 
-    /* ==== CONTAINER ==== */
     .portfolio-container {
       padding: 50px 20px;
       max-width: 1200px;
@@ -90,7 +83,6 @@
       color: #ffd9b3;
     }
 
-    /* ==== FILTER BUTTONS ==== */
     .filter-buttons {
       margin: 35px 0;
       display: flex;
@@ -124,7 +116,6 @@
       box-shadow: 0 0 15px rgba(255,160,0,0.9);
     }
 
-    /* ==== PORTFOLIO GRID ==== */
     .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -180,7 +171,6 @@
       line-height: 1.4;
     }
 
-    /* ==== RESPONSIVE DESIGN ==== */
     @media (max-width: 768px) {
       .portfolio-container h1 {
         font-size: 2.2rem;
@@ -220,7 +210,6 @@
   </style>
 </head>
 <body>
-  <!-- Galaxy Layers -->
   <div class="nebula"></div>
   <div class="stars"></div>
   <div class="twinkling"></div>
@@ -300,7 +289,6 @@
   </div>
 
   <script>
-    // Portfolio filtering functionality
     document.addEventListener('DOMContentLoaded', function () {
       const filterBtns = document.querySelectorAll('.filter-btn');
       const portfolioItems = document.querySelectorAll('.portfolio-item');

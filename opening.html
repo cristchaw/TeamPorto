@@ -186,7 +186,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Set session storage to indicate opening has been shown
             sessionStorage.setItem('openingShown', 'true');
             
             initOpeningAnimation();
@@ -204,9 +203,8 @@
             
             let progress = 0;
             const totalProgress = 100;
-            const incrementTime = 30; // milliseconds
+            const incrementTime = 30;
             
-            // Initial animations
             gsap.from(logo, {
                 opacity: 0,
                 y: -50,
@@ -255,23 +253,17 @@
                 ease: "power2.out"
             });
             
-            // Progress bar animation
             const progressInterval = setInterval(() => {
-                progress += Math.random() * 3 + 1; // Random increment between 1-4
-                
+                progress += Math.random() * 3 + 1; 
                 if (progress >= totalProgress) {
                     progress = totalProgress;
                     clearInterval(progressInterval);
-                    
-                    // Complete animation
                     setTimeout(() => {
                         completeLoading();
                     }, 500);
                 }
                 
                 progressFill.style.width = progress + '%';
-                
-                // Update loading text based on progress
                 if (progress < 30) {
                     loadingText.textContent = "Menginisialisasi sistem...";
                 } else if (progress < 60) {
@@ -283,7 +275,6 @@
                 }
             }, incrementTime);
             
-            // Skip button functionality
             skipBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 clearInterval(progressInterval);
@@ -299,19 +290,16 @@
             const loadingText = document.querySelector('.loading-text');
             const skipBtn = document.getElementById('skipBtn');
             
-            // Fade out animation
             gsap.to([logo, tagline, loader, progressBar, loadingText, skipBtn], {
                 opacity: 0,
                 y: -30,
                 duration: 0.8,
                 ease: "power2.in",
                 onComplete: () => {
-                    // Redirect to main page
                     window.location.href = 'index.html';
                 }
             });
             
-            // Scale up the container
             gsap.to('.opening-container', {
                 scale: 1.2,
                 duration: 0.8,
@@ -326,23 +314,15 @@
             for (let i = 0; i < particleCount; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'particle';
-                
-                // Random size
                 const size = Math.random() * 4 + 1;
                 particle.style.width = size + 'px';
                 particle.style.height = size + 'px';
-                
-                // Random position
                 particle.style.left = Math.random() * 100 + '%';
                 particle.style.top = Math.random() * 100 + '%';
-                
-                // Random animation
                 particle.style.animation = `float ${Math.random() * 10 + 10}s linear infinite`;
-                
                 particlesContainer.appendChild(particle);
             }
-            
-            // Add floating animation
+
             const style = document.createElement('style');
             style.textContent = `
                 @keyframes float {

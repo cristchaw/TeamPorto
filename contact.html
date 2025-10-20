@@ -585,21 +585,16 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="script.js"></script>
     <script>
-        // Initialize the map
+        // Map location
         document.addEventListener('DOMContentLoaded', function() {
-            // Coordinates for Jababeka Industrial Area (approximate)
             const jababekaCoords = [-6.2561, 107.1472];
-            
-            // Create the map
             const map = L.map('map').setView(jababekaCoords, 15);
             
-            // Add tile layer (OpenStreetMap)
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                 maxZoom: 19
             }).addTo(map);
-            
-            // Add a custom marker for Group1 Agency
+
             const customIcon = L.divIcon({
                 html: '<div style="background-color: #6B4513; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"><i class="fas fa-building"></i></div>',
                 iconSize: [30, 30],
@@ -607,12 +602,9 @@
                 popupAnchor: [0, -15],
                 className: 'custom-marker'
             });
-            
-            // Add marker with popup
+
             const marker = L.marker(jababekaCoords, { icon: customIcon }).addTo(map);
             marker.bindPopup('<b>Group1 Agency</b><br>Jl. Cikarang No. 123, Jababeka<br>West Java, Indonesia').openPopup();
-            
-            // Add circle to highlight the area
             L.circle(jababekaCoords, {
                 color: '#8B4513',
                 fillColor: '#A0522D',

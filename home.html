@@ -4,12 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home - Group1 Agency</title>
-
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
-
   <style>
-    /* ===== Reset & Base ===== */
     * {
       margin: 0;
       padding: 0;
@@ -36,7 +32,6 @@
       text-decoration: none;
     }
 
-    /* ===== Galaxy Background Animation ===== */
     .stars, .twinkling, .nebula {
       position: fixed;
       top: 0; left: 0;
@@ -56,7 +51,6 @@
       animation: moveTwinkling 120s linear infinite;
     }
 
-    /* Nebula effect in orange tone */
     .nebula {
       background: radial-gradient(ellipse at bottom left, rgba(255,140,0,0.3), transparent 70%),
                   radial-gradient(ellipse at top right, rgba(255,255,255,0.2), transparent 70%);
@@ -80,7 +74,6 @@
       100% { transform: scale(1) translateY(0); }
     }
 
-    /* ===== Hero Section ===== */
     .hero {
       text-align: center;
       padding: 140px 20px;
@@ -138,7 +131,6 @@
       box-shadow: 0 0 25px rgba(255, 187, 51, 0.7);
     }
 
-    /* ===== Services Section ===== */
     .services {
       width: 90%;
       max-width: 1200px;
@@ -203,7 +195,6 @@
       font-size: 1rem;
     }
 
-    /* ===== Animations ===== */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
@@ -225,7 +216,6 @@
       to { width: 80px; }
     }
 
-    /* ===== Responsive Design ===== */
     @media (max-width: 768px) {
       .hero {
         padding: 100px 20px;
@@ -278,12 +268,10 @@
 </head>
 
 <body>
-  <!-- Galaxy Background Layers -->
   <div class="nebula"></div>
   <div class="stars"></div>
   <div class="twinkling"></div>
 
-  <!-- Hero Section -->
   <div class="hero">
     <h1>Welcome to Group1 Agency</h1>
     <p>
@@ -293,7 +281,6 @@
     <a href="portfolio.html" target="_parent" class="cta-button">View Our Work</a>
   </div>
 
-  <!-- Services Section -->
   <div class="services">
     <h2>Our Services</h2>
     <div class="service-grid">
@@ -312,7 +299,6 @@
     </div>
   </div>
 
-  <!-- Scroll Animation -->
   <script>
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
