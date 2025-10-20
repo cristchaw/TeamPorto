@@ -1,0 +1,418 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Hide scrollbar for all elements */
+::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Firefox */
+* {
+    scrollbar-width: none !important;
+}
+
+/* IE and Edge */
+* {
+    -ms-overflow-style: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Additional scrollbar hiding for all possible elements */
+*::-webkit-scrollbar {
+    display: none !important;
+}
+
+*::-webkit-scrollbar-track {
+    display: none !important;
+}
+
+*::-webkit-scrollbar-thumb {
+    display: none !important;
+}
+
+header {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    color: white;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+header .bg-slider {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+header .bg-slider > div {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+header .bg-slider > div.active {
+    opacity: 1;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8); 
+    z-index: 1;
+}
+
+.bg-slider img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.bg-slider img.active {
+    opacity: 1;
+}
+
+nav {
+    background: #6B4513;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    will-change: transform;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 1rem;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 4px;
+    background: linear-gradient(45deg, #A4752E, #fff);
+    margin: 4px 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-6px, 7px);
+    background: #fff;
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-6px, -7px);
+    background: #fff;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 1rem 0;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+nav li {
+    margin: 0;
+}
+
+nav a {
+    color: #A4752E;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    user-select: none;
+    display: inline-block;
+    box-shadow: none; 
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover, nav a.active {
+    color: #fff;
+    background-color: transparent; 
+    border-bottom: 3px solid #6B4513; 
+    box-shadow: none;
+    transform: none; 
+}
+
+.main-frame {
+    height: 75vh;
+    min-height: 600px;
+    background-color: #fcfcfa;
+    box-shadow: inset 0 0 16px rgba(0,0,0,0.07);
+    border-top: 2px solid #ddd;
+    border-radius: 0 0 24px 24px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    position: relative;
+}
+
+.main-frame iframe {
+    width: calc(100% + 20px);
+    height: 100%;
+    border: none;
+    transition: opacity 0.4s ease;
+    overflow: auto; /* Allow scrolling but hide scrollbar */
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+/* Comprehensive scrollbar hiding for iframe */
+.main-frame iframe::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.main-frame iframe::-webkit-scrollbar-track {
+    display: none !important;
+}
+
+.main-frame iframe::-webkit-scrollbar-thumb {
+    display: none !important;
+}
+
+/* Hide scrollbar for all child elements inside iframe */
+.main-frame iframe *::-webkit-scrollbar {
+    display: none !important;
+}
+
+.main-frame iframe * {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+/* Additional wrapper to hide scrollbar */
+.main-frame::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    background: #fcfcfa;
+    z-index: 1;
+    pointer-events: none;
+}
+
+footer {
+    background-color: transparent;
+    color: #6B4513;
+    padding: 1.5rem 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+    letter-spacing: 0.5px;
+    will-change: transform, opacity;
+    position: relative;
+    z-index: 10;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-weight: 600;
+}
+
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    nav {
+        background: linear-gradient(135deg, #6B4513, #8B5A2B);
+        position: relative;
+    }
+    
+    nav ul {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, #6B4513, #8B5A2B);
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+        margin: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border-radius: 0 0 15px 15px;
+    }
+    
+    nav ul.active {
+        max-height: 500px;
+    }
+
+    nav li {
+        width: 100%;
+        margin: 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    nav li::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        transition: left 0.5s;
+    }
+    
+    nav li:hover::before {
+        left: 100%;
+    }
+
+    nav a {
+        display: block;
+        width: 100%;
+        padding: 1.2rem 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-align: center;
+        border-bottom: 1px solid rgba(164, 117, 46, 0.2);
+        color: #f0e3c5;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        letter-spacing: 0.5px;
+    }
+    
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #A4752E, #fff);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+    
+    nav a:hover,
+    nav a.active {
+        color: #fff;
+        background: rgba(0, 0, 0, 0.2);
+        transform: translateX(5px);
+        text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+    
+    nav a:hover::after,
+    nav a.active::after {
+        width: 80%;
+    }
+    
+    /* Add staggered animation for menu items */
+    nav ul.active li {
+        animation: slideIn 0.4s ease forwards;
+        opacity: 0;
+    }
+    
+    nav ul.active li:nth-child(1) { animation-delay: 0.1s; }
+    nav ul.active li:nth-child(2) { animation-delay: 0.2s; }
+    nav ul.active li:nth-child(3) { animation-delay: 0.3s; }
+    nav ul.active li:nth-child(4) { animation-delay: 0.4s; }
+    nav ul.active li:nth-child(5) { animation-delay: 0.5s; }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul {
+        flex-direction: column;
+        padding: 0.5rem 0;
+        gap: 0; /* hilangkan jarak antar item biar rapat */
+        margin: 0; /* hilangkan margin default */
+        align-items: center; /* center horizontal */
+    }
+
+    nav li {
+        width: 100%; /* biar tiap menu penuh lebar container */
+        margin: 0; /* hilangkan margin kalau ada */
+    }
+
+    nav a {
+        display: block; /* supaya clickable area penuh lebar */
+        width: 100%;
+        padding: 0.75rem 1rem; /* cukup padding kiri kanan */
+        font-size: 1rem;
+        text-align: center;
+        border-bottom: 2px solid transparent; /* ruang untuk garis bawah */
+    }
+
+    nav a:hover,
+    nav a.active {
+        border-bottom: 2px solid #6B4513;
+        color: #6B4513;
+        background-color: transparent;
+        box-shadow: none;
+        transform: none;
+    }
+}

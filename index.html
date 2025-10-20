@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group1 Agency - Professional Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    .logo, .tagline {
+        position: relative;
+        z-index: 2;
+    }
+
+    .tagline {
+        font-size: 1.5rem;
+        color: #f0e3c5;
+        font-variant: small-caps;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+  <script>
+    if (!sessionStorage.getItem('openingShown')) {
+      window.location.href = 'opening.html';
+    }
+  </script>
+</head>
+<body>
+    <div class="frame">
+        <header>
+            <div class="bg-slider">
+                <img src="assets/images1.jpg" />
+                <img src="assets/images2.jpg" />
+                <img src="assets/images3.jpg" />
+            </div>
+            <div class="logo" style="font-family: 'Montserrat', 'Arial Black', sans-serif; font-size: 4rem; font-weight: 900; text-transform: uppercase; font-style: italic; letter-spacing: 4px; text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); margin-bottom: 1rem;">Group1 Agency</div>
+            <div class="tagline">Your Partner in Digital Innovation</div>
+        </header>
+
+        <nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul>
+                <li><a href="home.html" target="mainFrame" class="active">Home</a></li>
+                <li><a href="about.html" target="mainFrame">About</a></li>
+                <li><a href="portfolio.html" target="mainFrame">Portfolio</a></li>
+                <li><a href="members.html" target="mainFrame">Members</a></li>
+                <li><a href="contact.html" target="mainFrame">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-frame">
+            <div id="loader">Loading...</div>
+            <iframe name="mainFrame" src="home.html" scrolling="yes"></iframe>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2025 Gr1. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

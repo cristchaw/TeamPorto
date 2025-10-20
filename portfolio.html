@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio - Group1 Agency</title>
+  <style>
+    /* ==== GALAXY BACKGROUND ==== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 50% 50%, #ff4500 0%, #ff8c00 30%, #1a0000 90%);
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Layer bintang dan nebula */
+    .stars, .twinkling, .nebula {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    /* Bintang-bintang kecil */
+    .stars {
+      background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+      animation: moveStars 250s linear infinite;
+      opacity: 0.4;
+    }
+
+    /* Efek berkilau lembut */
+    .twinkling {
+      background: transparent url('https://www.transparenttextures.com/patterns/tiny-grid.png') repeat;
+      animation: twinkle 6s ease-in-out infinite alternate;
+      opacity: 0.3;
+    }
+
+    /* Lapisan nebula oranye-merah */
+    .nebula {
+      background: radial-gradient(circle at 20% 30%, rgba(255,69,0,0.3), transparent 60%),
+                  radial-gradient(circle at 80% 70%, rgba(255,140,0,0.3), transparent 60%),
+                  radial-gradient(circle at 50% 50%, rgba(255,99,71,0.25), transparent 70%);
+      animation: swirl 60s linear infinite;
+      mix-blend-mode: screen;
+    }
+
+    /* Animasi */
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: -10000px 5000px; }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes swirl {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* ==== CONTAINER ==== */
+    .portfolio-container {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .portfolio-container h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      color: #fff;
+      text-shadow: 0 0 25px rgba(255,120,0,0.9), 0 0 40px rgba(255,60,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    .portfolio-container p {
+      font-size: 1.1rem;
+      color: #ffd9b3;
+    }
+
+    /* ==== FILTER BUTTONS ==== */
+    .filter-buttons {
+      margin: 35px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff7f00, #ff3300);
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 10px rgba(255,69,0,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover {
+      background: linear-gradient(45deg, #fff, #ffcc99);
+      color: #ff4500;
+      transform: scale(1.08);
+    }
+
+    .filter-btn.active {
+      background: #fff;
+      color: #ff4500;
+      box-shadow: 0 0 15px rgba(255,160,0,0.9);
+    }
+
+    /* ==== PORTFOLIO GRID ==== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 50px 0;
+    }
+
+    .portfolio-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 25px rgba(255,69,0,0.3);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 40px rgba(255,69,0,0.6);
+    }
+
+    .portfolio-image {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .portfolio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .portfolio-info {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .portfolio-info h3 {
+      margin: 0;
+      color: #ffcc99;
+      font-size: 1.3rem;
+    }
+
+    .portfolio-info p {
+      color: #fff5e6;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* ==== RESPONSIVE DESIGN ==== */
+    @media (max-width: 768px) {
+      .portfolio-container h1 {
+        font-size: 2.2rem;
+      }
+
+      .portfolio-grid {
+        gap: 20px;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
+
+      .portfolio-info h3 {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .portfolio-container {
+        padding: 25px 10px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-image {
+        height: 180px;
+      }
+
+      .portfolio-info p {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Galaxy Layers -->
+  <div class="nebula"></div>
+  <div class="stars"></div>
+  <div class="twinkling"></div>
+
+  <div class="portfolio-container">
+    <h1>Our Portfolio</h1>
+    <p>Some of the best projects we've worked on</p>
+
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="web">Web Development</button>
+      <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+      <button class="filter-btn" data-filter="branding">Branding</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-item" data-category="web">
+        <div class="portfolio-image">
+          <img src="assets/1.jpeg" alt="E-commerce Website" />
+        </div>
+        <div class="portfolio-info">
+          <h3>Online Store Platform</h3>
+          <p>Feature-rich e-commerce website with integrated payment gateway</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="mobile">
+        <div class="portfolio-image">
+          <img src="assets/3.jpeg" alt="Fitness Mobile App" />
+        </div>
+        <div class="portfolio-info">
+          <h3>Health & Fitness App</h3>
+          <p>Mobile app for health tracking and fitness programs</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="branding">
+        <div class="portfolio-image">
+          <img src="assets/4.jpeg" alt="Corporate Branding" />
+        </div>
+        <div class="portfolio-info">
+          <h3>Company Identity</h3>
+          <p>Complete rebranding for a tech company</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="web">
+        <div class="portfolio-image">
+          <img src="assets/5.jpeg" alt="CMS Website" />
+        </div>
+        <div class="portfolio-info">
+          <h3>Content Management System</h3>
+          <p>Custom CMS website for easy content updates</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="mobile">
+        <div class="portfolio-image">
+          <img src="assets/2.png" alt="Food Delivery App" />
+        </div>
+        <div class="portfolio-info">
+          <h3>Food Ordering App</h3>
+          <p>Food ordering app with real-time tracking features</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="branding">
+        <div class="portfolio-image">
+          <img src="assets/6.jpeg" alt="Product Packaging" />
+        </div>
+        <div class="portfolio-info">
+          <h3>Product Line Packaging</h3>
+          <p>Packaging design for an organic food product line</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Portfolio filtering functionality
+    document.addEventListener('DOMContentLoaded', function () {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          const filter = this.getAttribute('data-filter');
+
+          portfolioItems.forEach(item => {
+            if (filter === 'all' || item.getAttribute('data-category') === filter) {
+              item.style.display = 'block';
+              item.style.opacity = 0;
+              setTimeout(() => item.style.opacity = 1, 100);
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

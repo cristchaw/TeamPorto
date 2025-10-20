@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - Group1 Agency</title>
+  <style>
+    
+  body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9f6f1;
+  color: #333;
+  line-height: 1.7;
+  }
+
+  h1,
+  h2 {
+  color: #4b2e05;
+  }
+
+  h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  p {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  }
+
+  .about-container {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .mission-vision {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin: 50px 0;
+  }
+
+  .mission-vision div {
+  background: #fff7ef;
+  padding: 25px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  }
+
+  .mission-vision div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 30px 0;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .stats-table th,
+  .stats-table td {
+  border: 1px solid #e0d4c2;
+  padding: 14px;
+  text-align: center;
+  }
+
+  .stats-table th {
+  background-color: #8B4513;
+  color: white;
+  font-weight: 600;
+  }
+
+  .stats-table tr:nth-child(even) {
+  background: #fdf7f2;
+  }
+
+  .strengths-list,
+  .values-list {
+  margin: 20px 0;
+  padding-left: 20px;
+  }
+
+  .strengths-list li,
+  .values-list li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 30px;
+  }
+
+  .strengths-list li::before,
+  .values-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.2em;
+  }
+
+  .strengths-list li::before {
+  content: "✅";
+  }
+
+  .values-list li::before {
+  content: "⭐";
+  color: #D2691E;
+  }
+
+  h2 {
+  margin-top: 40px;
+  border-left: 5px solid #8B4513;
+  padding-left: 10px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  footer {
+  text-align: center;
+  padding: 20px;
+  background: #8B4513;
+  color: white;
+  margin-top: 40px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .about-container {
+  animation: fadeIn 0.8s ease;
+  }
+
+  @keyframes fadeIn {
+  from {
+  opacity: 0;
+  transform: translateY(20px);
+  }
+
+  to {
+  opacity: 1;
+  transform: translateY(0);
+  }
+  }
+
+  @media (max-width: 768px) {
+  h1 {
+  font-size: 2rem;
+  }
+
+  .mission-vision {
+  grid-template-columns: 1fr;
+  }
+
+  .stats-table th,
+  .stats-table td {
+  font-size: 0.9rem;
+  padding: 10px;
+  }
+
+  .about-container {
+  padding: 25px 15px;
+  }
+  }
+  </style>
+ </head>
+ <body>
+  <div class="about-container">
+  <h1>About Group1 Agency 🏢</h1>
+  <p>Founded in 2025, Group1 Agency has emerged as a trusted compass 🧭 for
+  businesses navigating their digital transformation journey. 🚀 We are
+  passionately dedicated to providing top-notch, innovative solutions that not
+  only drive remarkable growth but also create unparalleled user
+  experiences.</p>
+  <div class="mission-vision">
+  <div>
+  <h2>Our Mission 🎯</h2>
+  <ul class="strengths-list">
+  <li>Delivering innovative digital solutions that redefine industry
+  standards</li>
+  <li>Enhancing user experience with intuitive and engaging designs</li>
+  <li>Driving client business growth through strategic digital
+  implementations</li>
+  <li>Becoming a long-term strategic partner 🤝, guiding our clients towards
+  sustained success</li>
+  <li>Keeping up with the latest technology trends, ensuring our solutions are
+  always cutting-edge 🌐</li>
+  </ul>
+  </div>
+  <div>
+  <h2>Our Vision 🌟</h2>
+  <ol class="values-list">
+  <li>Becoming a leading digital agency in the region, setting the benchmark for
+  excellence</li>
+  <li>Setting new industry standards through creative, effective, and
+  future-proof solutions</li>
+  <li>Delivering maximum added value, exceeding expectations with every project
+  💼</li>
+  </ol>
+  </div>
+  </div>
+  <h2>Our Achievements 🏆</h2>
+  <table class="stats-table">
+  <thead>
+  <tr>
+  <th>Year</th>
+  <th>Projects Completed</th>
+  <th>Clients</th>
+  <th>Client Satisfaction</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>2020</td>
+  <td>15</td>
+  <td>12</td>
+  <td>95%</td>
+  </tr>
+  <tr>
+  <td>2021</td>
+  <td>28</td>
+  <td>22</td>
+  <td>97%</td>
+  </tr>
+  <tr>
+  <td>2022</td>
+  <td>42</td>
+  <td>35</td>
+  <td>98%</td>
+  </tr>
+  <tr>
+  <td>2023</td>
+  <td>35</td>
+  <td>30</td>
+  <td>99%</td>
+  </tr>
+  </tbody>
+  </table>
+  <h2>Our Strengths 💪</h2>
+  <ul class="strengths-list">
+  <li>A highly skilled team with over 1 month of combined experience, delivering
+  unmatched expertise 🧠</li>
+  <li>Leveraging cutting-edge and up-to-date technology to create innovative
+  solutions 💻</li>
+  <li>Providing 24/7 support, ensuring our clients are always taken care of
+  📞</li>
+  <li>Offering competitive pricing, delivering outstanding value for your
+  investment 💰</li>
+  <li>Providing a product warranty, guaranteeing reliability and peace of mind
+  🛡</li>
+  </ul>
+  <h2>Our Workflow ⚙</h2>
+  <ol class="values-list">
+  <li>Needs consultation to understand your unique requirements 🤝</li>
+  <li>In-depth analysis and strategic planning to craft tailored solutions 📐</li>
+  <li>Creative design and prototyping to visualize the end product 🎨</li>
+  <li>Seamless development to bring your vision to life 🚀</li>
+  </ol>
+  </div>
+ </body>
+ </html>
