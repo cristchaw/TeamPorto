@@ -1,0 +1,21 @@
+<h2>Register</h2>
+
+<form id="registerForm">
+    <input type="text" id="regName" placeholder="Nama Lengkap">
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPass" placeholder="Password">
+    <button type="submit">Make Account</button>
+</form>
+
+<p>
+    Already have account? 
+    <a href="login.html" target="mainFrame">Login</a>
+</p>
+
+<script>
+$("#registerForm").submit(function(e){
+    e.preventDefault();
+    alert("Success!");
+    window.location.href = "login.html";
+});
+</script>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body style="font-family: Arial; padding: 30px;">
+
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email">
+        <p id="loginEmailErr" style="color:red"></p>
+
+        <input type="password" id="loginPass" placeholder="Password">
+        <p id="loginPassErr" style="color:red"></p>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <br>
+
+    <p>
+        Don't have account?
+        <a href="register.html" target="mainFrame">Register</a>
+    </p>
+
+    <p>
+        Forgot password? 
+        <a href="forgot.html" target="mainFrame">Forgot Password</a>
+    </p>
+
+    <script>
+        $("#loginForm").submit(function(e){
+            e.preventDefault();
+
+            let email = $("#loginEmail").val();
+            let pass = $("#loginPass").val();
+            let valid = true;
+
+            if(email.trim() === ""){
+                $("#loginEmailErr").text("Email can't be empty");
+                valid = false;
+            }
+            if(pass.trim() === ""){
+                $("#loginPassErr").text("Fill the Password");
+                valid = false;
+            }
+
+            if(valid){
+                alert("Login Success!");
+
+                window.location.href = "order.html";
+            }
+        });
+    </script>
+
+</body>
+</html>

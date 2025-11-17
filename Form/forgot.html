@@ -1,0 +1,19 @@
+<h2>Forgot Password</h2>
+
+<form id="forgotForm">
+    <input type="email" id="forgotEmail" placeholder="Masukkan email">
+    <button type="submit">Send</button>
+</form>
+
+<p>
+    Back to  
+    <a href="login.html" target="mainFrame">Login</a>
+</p>
+
+<script>
+$("#forgotForm").submit(function(e){
+    e.preventDefault();
+    alert("Reset Link have been send");
+    window.location.href = "login.html";
+});
+</script>

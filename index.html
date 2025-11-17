@@ -7,64 +7,163 @@
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
   <style>
-    .logo, .tagline {
-        position: relative;
-        z-index: 2;
+    .logo, .tagline { position: relative; z-index: 2; }
+    .tagline {
+      font-size: 1.5rem;
+      color: #f0e3c5;
+      font-variant: small-caps;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
     }
 
-    .tagline {
-        font-size: 1.5rem;
-        color: #f0e3c5;
-        font-variant: small-caps;
-        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    .login-btn {
+        position: fixed;
+        top: 20px;
+        right: 30px;
+        background: #f0e3c5;
+        padding: 8px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        z-index: 9999;
     }
+
+    .login-btn:hover { background: #fff; }
+
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 25px;
+      width: 350px;
+      border-radius: 10px;
+      text-align: center;
+      animation: zoom 0.2s ease;
+    }
+    @keyframes zoom { from {transform: scale(0.7);} to {transform: scale(1);} }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    button {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #222;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #000; }
+
+    .switch-link { color: blue; cursor: pointer; }
   </style>
+
   <script>
     if (!sessionStorage.getItem('openingShown')) {
       window.location.href = 'opening.html';
     }
   </script>
 </head>
+
 <body>
-    <div class="frame">
-        <header>
-            <div class="bg-slider">
-                <img src="assets/images1.jpg" />
-                <img src="assets/images2.jpg" />
-                <img src="assets/images3.jpg" />
-            </div>
-            <div class="logo" style="font-family: 'Montserrat', 'Arial Black', sans-serif; font-size: 4rem; font-weight: 900; text-transform: uppercase; font-style: italic; letter-spacing: 4px; text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5); margin-bottom: 1rem;">Group1 Agency</div>
-            <div class="tagline">Your Partner in Digital Innovation</div>
-        </header>
+<div class="frame">
 
-        <nav>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul>
-                <li><a href="home.html" target="mainFrame" class="active">Home</a></li>
-                <li><a href="about.html" target="mainFrame">About</a></li>
-                <li><a href="portfolio.html" target="mainFrame">Portfolio</a></li>
-                <li><a href="members.html" target="mainFrame">Members</a></li>
-                <li><a href="contact.html" target="mainFrame">Contact</a></li>
-            </ul>
-        </nav>
+  <div class="login-btn" id="loginBtn">Login</div>
 
-        <main class="main-frame">
-            <div id="loader">Loading...</div>
-            <iframe name="mainFrame" src="home.html" scrolling="yes"></iframe>
-        </main>
-
-        <footer>
-            <div class="footer-content">
-                <p>&copy; 2025 Gr1. All rights reserved.</p>
-            </div>
-        </footer>
+  <header>
+    <div class="bg-slider">
+      <img src="assets/images1.jpg" />
+      <img src="assets/images2.jpg" />
+      <img src="assets/images3.jpg" />
     </div>
+    <div class="logo" style="font-family:'Montserrat','Arial Black',sans-serif;font-size:4rem;font-weight:900;text-transform:uppercase;font-style:italic;letter-spacing:4px;text-shadow:2px 2px 6px rgba(0,0,0,0.5);margin-bottom:1rem;">Group1 Agency</div>
+    <div class="tagline">Your Partner in Digital Innovation</div>
+  </header>
 
-    <script src="script.js"></script>
+  <nav>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul>
+      <li><a href="home.html" target="mainFrame" class="active">Home</a></li>
+      <li><a href="about.html" target="mainFrame">About</a></li>
+      <li><a href="portfolio.html" target="mainFrame">Portfolio</a></li>
+      <li><a href="members.html" target="mainFrame">Members</a></li>
+      <li><a href="contact.html" target="mainFrame">Contact</a></li>
+
+      <li id="orderMenu" style="display:none;">
+        <a href="Form/order.html" target="mainFrame">Order Project</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-frame">
+    <div id="loader">Loading...</div>
+    <iframe name="mainFrame" src="home.html" scrolling="yes"></iframe>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Gr1. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div>
+
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <h2>Login</h2>
+    <input id="loginEmail" type="email" placeholder="Email" />
+    <input id="loginPass" type="password" placeholder="Password" />
+
+    <button onclick="doLogin()">Login</button>
+    <p style="margin-top:10px;">
+      Don't have account? <span class="switch-link" onclick="showRegister()">Register</span><br>
+      Forgot password? <span class="switch-link" onclick="showForgot()">Forgot Password</span>
+    </p>
+  </div>
+</div>
+
+<div class="modal" id="registerModal">
+  <div class="modal-content">
+    <h2>Register</h2>
+    <input id="regEmail" type="email" placeholder="Email" />
+    <input id="regPass" type="password" placeholder="Password" />
+    <button onclick="doRegister()">Register</button>
+    <p style="margin-top:10px;">
+      Already have account? <span class="switch-link" onclick="showLogin()">Login</span>
+    </p>
+  </div>
+</div>
+
+<div class="modal" id="forgotModal">
+  <div class="modal-content">
+    <h2>Forgot Password</h2>
+    <input id="forgotEmail" type="email" placeholder="Input the Email" />
+    <button onclick="doForgot()">Reset Password</button>
+    <p style="margin-top:10px;">
+      Back to <span class="switch-link" onclick="showLogin()">Login</span>
+    </p>
+  </div>
+</div>
+
+<script src="login.js"></script>
+<script src="script.js"></script>
+
 </body>
 </html>

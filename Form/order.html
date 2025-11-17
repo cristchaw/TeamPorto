@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Project - Group1 Agency</title>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f9f6f1;
+      padding: 20px;
+    }
+
+    .form-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      max-width: 450px;
+      margin: auto;
+      animation: fadeIn 0.5s ease;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #8B4513;
+      box-shadow: 0 0 5px rgba(139,69,19,0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #8B4513;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #69330e;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mouse-hint {
+      color: gray;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-box" id="orderFormBox">
+
+  <h2>Order Project</h2>
+
+  <div class="mouse-hint" id="mouseHint">
+    Use the mouse in Form area
+  </div>
+
+  <label>Client Name</label>
+  <input type="text" id="namaInput" placeholder="Input Name">
+
+  <label>Email</label>
+  <input type="email" id="emailInput" placeholder="Input email">
+
+  <label>Type of Project</label>
+  <select id="projectType">
+    <option value="">Choose Project</option>
+    <option value="website">Website</option>
+    <option value="mobile">Mobile App</option>
+    <option value="design">UI/UX Design</option>
+    <option value="editing">Video Editing</option>
+  </select>
+
+  <label>Details Project</label>
+    <textarea id="descInput" rows="5"></textarea>
+
+  <button id="submitBtn">Make Order</button>
+
+</div>
+
+<script>
+// event click
+  document.getElementById("submitBtn").addEventListener("click", function() {
+    alert("Order Success");
+  });
+
+// event change
+  document.getElementById("projectType").addEventListener("change", function() {
+    console.log("Choose type of Project:", this.value);
+  });
+
+// event mousemove
+  document.getElementById("orderFormBox").addEventListener("mousemove", function(e) {
+    document.getElementById("mouseHint").innerText =
+      `Position of Mouse : X=${e.offsetX}, Y=${e.offsetY}`;
+  });
+
+// event keypress
+  document.getElementById("emailInput").addEventListener("keypress", function(e) {
+    console.log("Type:", e.key);
+  });
+
+// event focus
+  document.getElementById("namaInput").addEventListener("focus", function() {
+    console.log("Focus on input Name");
+  });
+
+</script>
+
+</body>
+</html>
